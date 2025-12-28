@@ -71,35 +71,23 @@ const menu = [
     img: "./images/item-9.jpeg",
     desc: `skateboard fam synth authentic semiotics. Live-edge lyft af, edison bulb yuccie crucifix microdosing.`,
   },
+  {
+    id: 10,
+    title: "Steak Kebab",
+    category: "Dinner",
+    price: 36.99,
+    img: "./images/item-10.jpeg",
+    desc: `skateboard fam synth authentic semiotics. Live-edge lyft af, edison bulb yuccie crucifix microdosing.`,
+  },
 ];
-
+console.log(menu);
 const sectionCenter = document.querySelector(".section-center");
-const filterBtns = document.querySelectorAll(".filter-btn");
+const btnContainer = document.querySelector(".btn-container");
 
 //load items
 window.addEventListener("DOMContentLoaded", () => {
   displayMenuItems(menu);
-});
-
-//filter items
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", (e) => {
-    const category = e.currentTarget.dataset.id;
-
-    // ACTIVE STATE
-    filterBtns.forEach((b) => b.classList.remove("active"));
-    e.currentTarget.classList.add("active");
-
-    // FILTER LOGIC
-    if (category === "all") {
-      displayMenuItems(menu);
-      return;
-    }
-
-    const filteredMenu = menu.filter((item) => item.category === category);
-
-    displayMenuItems(filteredMenu);
-  });
+  displayMenuButtons();
 });
 
 //display items
@@ -120,6 +108,49 @@ function displayMenuItems(menuItems) {
   });
   displayMenu = displayMenu.join("");
   sectionCenter.innerHTML = displayMenu;
+}
+
+function displayMenuButtons() {
+  const categories = menu.reduce(
+    function (values, item) {
+      if (!values.includes(item.category)) {
+        values.push(item.category);
+      }
+      return values;
+    },
+    ["all"]
+  );
+
+  const categoryBtns = categories
+    .map((category) => {
+      return ` <button class="filter-btn" type="button" data-id="${category}">
+          ${category}
+        </button>`;
+    })
+    .join("");
+  btnContainer.innerHTML = categoryBtns;
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  //filter items
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const category = e.currentTarget.dataset.id;
+
+      // ACTIVE STATE
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      e.currentTarget.classList.add("active");
+
+      // FILTER LOGIC
+      if (category === "all") {
+        displayMenuItems(menu);
+        return;
+      }
+
+      const filteredMenu = menu.filter((item) => item.category === category);
+      console.log(filteredMenu);
+
+      displayMenuItems(filteredMenu);
+    });
+  });
 }
 
 // //filtering menu -logic attempted by me
