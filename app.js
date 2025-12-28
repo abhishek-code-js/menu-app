@@ -74,11 +74,35 @@ const menu = [
 ];
 
 const sectionCenter = document.querySelector(".section-center");
+const filterBtns = document.querySelectorAll(".filter-btn");
 
+//load items
 window.addEventListener("DOMContentLoaded", () => {
   displayMenuItems(menu);
 });
 
+//filter items
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    const category = e.currentTarget.dataset.id;
+
+    // ACTIVE STATE
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    e.currentTarget.classList.add("active");
+
+    // FILTER LOGIC
+    if (category === "all") {
+      displayMenuItems(menu);
+      return;
+    }
+
+    const filteredMenu = menu.filter((item) => item.category === category);
+
+    displayMenuItems(filteredMenu);
+  });
+});
+
+//display items
 function displayMenuItems(menuItems) {
   let displayMenu = menuItems.map((item) => {
     return `<article class="menu-item">
@@ -97,3 +121,42 @@ function displayMenuItems(menuItems) {
   displayMenu = displayMenu.join("");
   sectionCenter.innerHTML = displayMenu;
 }
+
+// //filtering menu -logic attempted by me
+
+// const filterBtn = document.querySelectorAll(".filter-btn");
+
+// filterBtn.forEach((btn) => {
+//   {
+//     btn.addEventListener("click", (e) => {
+//       console.log(e.currentTarget.textContent.toLowerCase());
+//       if (e.currentTarget.textContent.toLowerCase() === "breakfast") {
+//         const filteredMenu = menu.filter(
+//           (item) => item.category === "breakfast"
+//         );
+//         displayMenuItems(filteredMenu);
+//       }
+//       if (e.currentTarget.textContent.toLowerCase() === "lunch") {
+//         const filteredMenu = menu.filter((item) => item.category === "lunch");
+//         displayMenuItems(filteredMenu);
+//       }
+//       if (e.currentTarget.textContent.toLowerCase() === "shakes") {
+//         const filteredMenu = menu.filter((item) => item.category === "shakes");
+//         displayMenuItems(filteredMenu);
+//       }
+//       if (e.currentTarget.textContent.toLowerCase() === "all") {
+//         displayMenuItems(menu);
+//       }
+//     });
+//   }
+// });
+
+// filterBtn.forEach((btn) => {
+//   btn.addEventListener("click", () => {
+//     // remove active from all buttons
+//     filterBtn.forEach((b) => b.classList.remove("active"));
+
+//     // add active to clicked button
+//     btn.classList.add("active");
+//   });
+// });
